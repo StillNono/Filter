@@ -17,13 +17,13 @@ void print_arr(int *aux_array, int tam)
             printf(" ");
         i++;
     }
-    
+
 }
 
 void powerset(int alvo, int *array, int tam_array, int *aux_array, int aux_tam,int indice, int soma)
 {
     if (indice == tam_array)
-    {   
+    {
         if (alvo == soma)
         {
             print_arr(aux_array, aux_tam);

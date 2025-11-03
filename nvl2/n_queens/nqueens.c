@@ -23,13 +23,12 @@ void print_queen(int *array, int n)
     while (i < n)
     {
         ft_putnbr(array[i]);
-        if (i + 1 != n) 
+        if (i + 1 != n)
             write(1, " ", 1);
         i++;
     }
-    write(1, "\n", 1);      
+    write(1, "\n", 1);
 }
-
 
 int is_valid(int *array, int linha, int coluna)
 {
@@ -56,7 +55,7 @@ void n_queen(int *array, int linha, int coluna, int n)
     if (coluna == n)
     {
         print_queen(array, n);
-        return; 
+        return;
     }
     linha = 0;
     while (linha < n)
@@ -68,8 +67,8 @@ void n_queen(int *array, int linha, int coluna, int n)
         }
         linha++;
     }
-    
-    
+
+
 }
 
 int main (int ac, char **av)
