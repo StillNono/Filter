@@ -15,7 +15,6 @@ void print_sol(int tam, int *saida)
 
 }
 
-
 void powerset(int alvo, int *array, int *saida, int tam, int tam_saida, int i, int soma)
 {
 	if (i == tam)

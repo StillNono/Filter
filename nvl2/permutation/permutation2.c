@@ -1,5 +1,7 @@
 #include <unistd.h>
 #include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
 
 void sort_str(char *str, int tam)
 {
@@ -16,24 +18,25 @@ void sort_str(char *str, int tam)
 		}
 }
 
-void permutation(char *array, int tamanho,  char *usada, int indice)
+void permutation(char *array, char *saida, int tamanho, int *usada, int indice)
 {
 	if (indice == tamanho)
 	{
-		printf("%s\n");
+		printf("%s\n", saida);
 		return;
 	}
-	while (indice < tamanho)
+	int i = 0;
+	while (i < tamanho)
 	{
-		if (usada[indice] == 0)
+		if (usada[i] == 0)
 		{
-			usada[indice] = 1;
-
+			usada[i] = 1;
+			saida[indice] = array[i];
+			permutation(array, saida, tamanho, usada, indice + 1);
+			usada[i] = 0;
 		}
-
+		i++;
 	}
-
-
 }
 
 int main(int ac, char **av)
@@ -43,5 +46,6 @@ int main(int ac, char **av)
 	sort_str(str, strlen(str));
 	for (int i = 0; i < strlen(av[1]); i++)
 		usada[i] = 0;
-	permutation(str, strlen(av[1]),usada, 0);
+	char *saida = malloc(strlen(av[1]));
+	permutation(str,saida, strlen(av[1]),usada, 0);
 }

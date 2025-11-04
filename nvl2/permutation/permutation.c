@@ -46,8 +46,8 @@ void permutation(char *array, int tam,int *usada, char *saida, int indice)
             saida[indice] = array[i];
             usada[i] = 0;
             permutation(array, tam, usada, saida, indice + 1);
-            i++;
         }
+        i++;
     }
 
 }
